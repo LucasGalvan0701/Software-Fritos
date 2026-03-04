@@ -1,0 +1,752 @@
+:root {
+    --primary: #FF5722;
+    --secondary: #607D8B;
+    --bg: #FFFFFF;
+    --text: #212121;
+    --card-bg: #F5F5F5;
+    --border: #E0E0E0;
+    --success: #4CAF50;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #ffffff;
+    /* Use absolute white */
+    color: var(--text);
+    background: #ffffff;
+}
+
+h1,
+h2,
+h3 {
+    margin: 0;
+    font-weight: 700;
+    /* Force strong titles */
+}
+
+/* Navigation */
+.main-nav {
+    display: flex;
+    position: sticky;
+    top: 0;
+    background: white;
+    z-index: 100;
+    box-shadow: var(--shadow);
+    padding: 5px;
+}
+
+.main-nav button {
+    flex: 1;
+    padding: 15px 5px;
+    border: none;
+    background: transparent;
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--secondary);
+    border-bottom: 3px solid transparent;
+}
+
+.main-nav button.active {
+    color: var(--primary);
+    border-bottom: 3px solid var(--primary);
+}
+
+/* Container & Views */
+#app-container {
+    padding: 15px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.view {
+    animation: fadeIn 0.3s ease;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+header h1 {
+    font-size: 24px;
+}
+
+/* POS Grid */
+.grid-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 80px;
+    /* Space for fixed actions */
+}
+
+.product-btn {
+    background: var(--card-bg);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.product-btn:active {
+    background: #E0E0E0;
+    transform: scale(0.95);
+}
+
+.product-btn .name {
+    font-weight: bold;
+    font-size: 16px;
+    text-align: center;
+}
+
+.product-btn .price {
+    color: var(--primary);
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* Fixed POS Footer */
+.pos-actions {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    padding: 15px;
+    display: flex;
+    gap: 10px;
+    box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Buttons */
+button {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 15px;
+    font-size: 18px;
+    font-weight: bold;
+    flex: 2;
+}
+
+.btn-secondary {
+    background: var(--secondary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 15px;
+    font-size: 18px;
+    flex: 1;
+}
+
+.btn-small {
+    padding: 8px 12px;
+    font-size: 14px;
+    border-radius: 6px;
+    border: none;
+    background: var(--primary);
+    color: white;
+}
+
+.btn-expense {
+    background: #546E7A;
+}
+
+/* Lists */
+.list-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.list-item {
+    background: #ffffff !important;
+    /* Solid background */
+    padding: 18px;
+    /* Slightly taller for thumb */
+    border-radius: 12px;
+    border: 1px solid #ddd;
+    /* Visible border */
+    border-left: 6px solid var(--primary);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    opacity: 1 !important;
+}
+
+.list-item.paid {
+    border-left-color: var(--success);
+}
+
+.stats-card {
+    background: var(--primary);
+    color: white;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.stats-weekly {
+    background: #009688;
+    /* Distinct color for weekly */
+}
+
+.stats-card h2 {
+    font-size: 36px;
+}
+
+/* Modals */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8) !important;
+    /* Darker, more solid overlay */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    /* Higher z-index */
+    padding: 15px;
+    backdrop-filter: none !important;
+    /* Remove blur for older devices */
+}
+
+/* Modal Quantity Input */
+#modal-qty {
+    width: 100px;
+    height: 60px;
+    text-align: center;
+    font-size: 32px;
+    font-weight: bold;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    background: white;
+    margin: 0 10px;
+    -webkit-appearance: none;
+    -moz-appearance: textfield;
+    appearance: none;
+}
+
+#modal-qty::-webkit-outer-spin-button,
+#modal-qty::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.edit-btn {
+    background: #FFC107;
+    color: black;
+    margin-right: 5px;
+}
+
+.delete-btn {
+    background: #F44336;
+    color: white;
+}
+
+/* Summary Cards */
+.summary-card {
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.summary-card h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+    color: var(--secondary);
+    border-bottom: 1px solid #dee2e6;
+    padding-bottom: 5px;
+}
+
+.card-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+.card-row.highlight {
+    font-weight: bold;
+    border-top: 1px dashed #ccc;
+    padding-top: 5px;
+    margin-top: 8px;
+    font-size: 16px;
+    color: var(--text);
+}
+
+/* Finance Redesign - Expert UI/UX */
+.finance-block {
+    background: white;
+    margin-bottom: 25px;
+}
+
+.block-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.btn-icon-add {
+    width: 44px;
+    height: 44px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(255, 87, 34, 0.3);
+}
+
+.dashboard-card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    border: 2px solid #eee;
+    /* Stronger border */
+    cursor: pointer;
+    transition: transform 0.2s;
+    opacity: 1 !important;
+}
+
+.dashboard-card:active {
+    transform: scale(0.98);
+}
+
+.dashboard-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.dashboard-info .label {
+    font-size: 14px;
+    color: var(--secondary);
+    margin-bottom: 5px;
+}
+
+.dashboard-info .amount {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.dashboard-info .subtext {
+    font-size: 14px;
+    color: var(--success);
+    font-weight: 600;
+}
+
+.icon-right {
+    font-size: 24px;
+    color: #ccc;
+}
+
+/* History Drill-down */
+.drill-card {
+    background: #ffffff !important;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid #ddd;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    opacity: 1 !important;
+}
+
+.drill-card .title {
+    font-weight: 700;
+    font-size: 16px;
+}
+
+.drill-card .total-amt {
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.drill-card.week {
+    background: #fcfcfc;
+    border-left: 4px solid var(--secondary);
+}
+
+.drill-card.day {
+    padding: 15px;
+    border-left: 4px solid var(--success);
+}
+
+.drill-card.day .net-info {
+    text-align: right;
+}
+
+.drill-card.day .net-info .net-val {
+    display: block;
+    font-weight: 700;
+}
+
+.drill-card.day .net-info .orders-count {
+    font-size: 12px;
+    color: #888;
+}
+
+/* Modal Adjustments */
+.modal-content {
+    background: #ffffff !important;
+    /* Absolute white */
+    width: 100%;
+    max-width: 450px;
+    padding: 24px;
+    border-radius: 24px !important;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    /* Deep shadow for depth */
+    border: 1px solid #ddd;
+    opacity: 1 !important;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.btn-primary,
+.btn-secondary {
+    height: 50px;
+    border-radius: 12px;
+    font-size: 16px;
+}
+
+.quick-expense-form {
+    display: flex;
+    gap: 8px;
+    margin: 15px 0;
+}
+
+.quick-expense-form input {
+    padding: 12px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    font-size: 16px;
+}
+
+.quick-expense-form input[type="text"] {
+    flex: 2;
+}
+
+.quick-expense-form input[type="number"] {
+    flex: 1;
+}
+
+.quick-expense-form button {
+    background: #455a64;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    width: 60px;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* Detail list items with clear separation */
+.detail-item {
+    padding: 18px 0;
+    border-bottom: 2px solid #f0f0f0;
+    margin-bottom: 5px;
+    background: #ffffff !important;
+    opacity: 1 !important;
+}
+
+.money-text {
+    font-weight: 700 !important;
+    color: #000000 !important;
+}
+
+/* Form Styles */
+.form-group {
+    margin: 25px 0;
+    width: 100%;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 12px;
+    font-weight: 900;
+    font-size: 14px;
+    color: #000;
+    text-transform: uppercase;
+}
+
+.form-group input {
+    width: 100% !important;
+    height: 65px !important;
+    padding: 0 20px;
+    border: 3px solid #000 !important;
+    border-radius: 16px;
+    font-size: 20px;
+    font-weight: 700;
+    background: #ffffff !important;
+    color: #000 !important;
+    outline: none;
+}
+
+.modal-footer {
+    display: flex;
+    gap: 15px;
+    margin-top: 35px;
+}
+
+.modal-footer button {
+    flex: 1;
+    height: 60px;
+    font-weight: 900;
+    text-transform: uppercase;
+    border-radius: 15px;
+    font-size: 15px;
+    letter-spacing: 1px;
+}
+
+/* POS Order Items (Compact Premium Chips) */
+.pos-order-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.mini-order-item {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 2px solid #000000 !important;
+    padding: 6px 12px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 900;
+    box-shadow: 3px 3px 0px #000000;
+    transition: all 0.1s;
+    text-transform: uppercase;
+}
+
+.mini-order-item .qty {
+    background: #000000;
+    color: #ffffff;
+    padding: 2px 6px;
+    border-radius: 50%;
+    margin-right: 8px;
+    font-size: 11px;
+    min-width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mini-order-item .remove {
+    background: #ff5252;
+    color: #ffffff;
+    border: 1px solid #000000;
+    border-radius: 5px;
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    margin-left: 10px;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+.mini-order-item:active {
+    transform: translate(2px, 2px);
+    box-shadow: 0px 0px 0px #000000;
+}
+
+/* Quick Cashier (Caja Rpida) */
+.quick-cashier {
+    background: #fffde7;
+    border: 2px solid #fbc02d;
+    padding: 15px;
+    border-radius: 16px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 12px rgba(251, 192, 45, 0.2);
+}
+
+.quick-cashier .label {
+    display: block;
+    font-size: 11px;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: #f57f17;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+.quick-pending-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.quick-chip {
+    background: #fbc02d;
+    color: #000;
+    padding: 8px 16px;
+    border-radius: 100px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 2px solid #000;
+    transition: transform 0.1s;
+}
+
+.quick-chip:active {
+    transform: scale(0.95);
+}
+
+/* Indicador de Orden en Caja Rpida */
+.queue-pos {
+    background: #000;
+    color: #fff;
+    width: 22px;
+    height: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 900;
+    margin-right: 8px;
+    border: 1.5px solid #fff;
+}
+
+/* Cash on Hand Widget */
+.cash-widget {
+    background: #000;
+    color: #fff;
+    padding: 20px;
+    border-radius: 24px;
+    text-align: center;
+    margin: 15px 0;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    border: 2px solid #333;
+}
+
+.cash-label {
+    display: block;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    opacity: 0.7;
+    margin-bottom: 5px;
+}
+
+.cash-amount {
+    font-size: 36px;
+    font-weight: 900;
+    display: block;
+    letter-spacing: -1px;
+}
+
+.cash-subtext {
+    font-size: 11px;
+    opacity: 0.5;
+    font-weight: 600;
+}
+
+/* Receipt-style Expense List */
+#today-expenses-summary {
+    display: flex;
+    flex-direction: column-reverse;
+    /* Newest first */
+    gap: 5px;
+    max-height: 120px;
+    overflow-y: auto;
+}
+
+.receipt-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px dashed #eee;
+    padding: 4px 0;
+}
+
+.receipt-item:last-child {
+    border-bottom: none;
+}
+
+/* Widget Glow and Polish */
+.cash-widget {
+    background: linear-gradient(135deg, #000 0%, #222 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.cash-widget::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.05) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.cash-amount {
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+}
+/* Fix para Tarjeta de Ganancias (White on White fix) */
+.dashboard-card.profit-card { background: #000000 !important; border: none; }
+.profit-card .label, .profit-card .amount, .profit-card .subtext, .profit-card .icon-right { color: #ffffff !important; }

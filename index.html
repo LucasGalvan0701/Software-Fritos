@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Negocio de Fritos - MVP</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Supabase SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+    <nav class="main-nav">
+        <button onclick="showView('pos')" id="nav-pos">Venta</button>
+        <button onclick="showView('inventory')" id="nav-inventory">Bodega</button>
+        <button onclick="showView('finance')" id="nav-finance">Ganancias</button>
+    </nav>
+
+    <main id="app-container">
+        <!-- View: POS (Venta) -->
+        <section id="view-pos" class="view">
+            <header>
+                <h1>Nueva Venta</h1>
+                <div id="current-order-summary">
+                    <span id="order-count">0 items</span>
+                    <span id="order-total">$0</span>
+                </div>
+            </header>
+
+            <!-- Caja Rápida (Pendientes Integrados) -->
+            <div id="quick-cashier" class="quick-cashier hidden">
+                <span class="label">Caja Rápida:</span>
+                <div id="quick-pending-list" class="quick-pending-list"></div>
+            </div>
+
+            <div id="pos-order-items" class="pos-order-items"></div>
+
+            <div id="pos-grid" class="grid-container">
+                <!-- Products will be injected here -->
+            </div>
+            <div class="pos-actions">
+                <button class="btn-primary" onclick="openOrderModal()" style="background: #fb8c00;">PEDIDO</button>
+                <button class="btn-primary btn-direct" onclick="payDirectly()"
+                    style="background: #4caf50;">COBRO</button>
+            </div>
+        </section>
+
+        <!-- View: Inventory (Bodega) -->
+        <section id="view-inventory" class="view hidden">
+            <header>
+                <h1>Bodega - Inventario</h1>
+                <button class="btn-small" onclick="openProductModal()">+ Nuevo Producto</button>
+            </header>
+            <div id="inventory-list" class="list-container">
+                <!-- Inventory items will be injected here -->
+            </div>
+        </section>
+
+        <!-- View: Finance (Ganancias) -->
+        <section id="view-finance" class="view hidden">
+            <header style="margin-bottom: 30px;">
+                <h1>Finanzas</h1>
+            </header>
+
+            <!-- Bloque 1: Inversión (Compras) -->
+            <div class="finance-block">
+                <h3
+                    style="margin-bottom: 15px; font-size: 14px; color: var(--secondary); text-transform: uppercase; letter-spacing: 1px;">
+                    1. Inversión (Insumos)</h3>
+                <div class="dashboard-card expense-card" onclick="openTodayExpensesDetail()"
+                    style="border-left: 8px solid #f44336; cursor: pointer;">
+                    <div class="dashboard-info">
+                        <span class="label" style="color: #f44336;">Gastado Hoy</span>
+                        <strong class="amount" id="today-expenses-total">$0</strong>
+                        <div id="today-expenses-summary" style="margin-top: 10px; font-size: 13px; color: #666;">
+                            <!-- Resumen dinámico -->
+                        </div>
+                    </div>
+                    <button class="btn-icon-add" onclick="event.stopPropagation(); openExpenseModal()"
+                        style="background: #f44336; box-shadow: 0 4px 10px rgba(244, 67, 54, 0.3);">+</button>
+                </div>
+            </div>
+
+            <!-- Bloque 2: Ventas (Ingresos) -->
+            <div class="finance-block" style="margin-top: 25px;">
+                <h3
+                    style="margin-bottom: 15px; font-size: 14px; color: var(--secondary); text-transform: uppercase; letter-spacing: 1px;">
+                    2. Ventas (Vitrinas)</h3>
+                <div class="dashboard-card" onclick="showOnlyProductTable()"
+                    style="border-left: 8px solid var(--success); cursor: pointer;">
+                    <div class="dashboard-info">
+                        <span class="label" style="color: var(--success);">Recaudado Hoy</span>
+                        <strong class="amount" id="today-sales-total">$0</strong>
+                        <span class="subtext" id="today-sales-count" style="color: #888;">0 pedidos hoy</span>
+                    </div>
+                    <div class="icon-right">›</div>
+                </div>
+            </div>
+
+            <!-- Bloque 3: Ganancias (Semanal) -->
+            <div class="finance-block" style="margin-top: 25px;">
+                <h3
+                    style="margin-bottom: 15px; font-size: 14px; color: var(--secondary); text-transform: uppercase; letter-spacing: 1px;">
+                    3. Ganancias (Esta Semana)</h3>
+                <div class="dashboard-card profit-card" onclick="openWeeklyDetail()"
+                    style="background: #000; color: #fff; border: none; cursor: pointer; box-shadow: 0 10px 25px rgba(0,0,0,0.3); position: relative; overflow: hidden;">
+                    <div class="dashboard-info" style="z-index: 2;">
+                        <span class="label"
+                            style="color: rgba(255,255,255,0.7); font-weight: 900; letter-spacing: 1px;">NETO
+                            SEMANAL</span>
+                        <strong class="amount" id="weekly-profit-total"
+                            style="font-size: 38px; color: #fff;">$0</strong>
+                        <span class="subtext" id="weekly-range-text"
+                            style="color: rgba(255,255,255,0.5); font-weight: 600;">Cargando...</span>
+                    </div>
+                    <div class="icon-right" style="color: #fff; opacity: 0.5;">›</div>
+                    <div
+                        style="position: absolute; top: -20px; right: -20px; width: 100px; height: 100px; background: rgba(255,255,255,0.05); border-radius: 50%;">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bloque 3: Historial Drill-Down -->
+            <div class="finance-block" style="margin-top: 40px;">
+                <h3 style="margin-bottom: 20px; font-size: 18px; color: var(--secondary);">Historial Mensual</h3>
+                <div id="history-container">
+                    <!-- Drill-down history injected here -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Generic Modal Container -->
+    <div id="modal-overlay" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div id="modal-body"></div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeModal()">Cancelar</button>
+                <button id="modal-ok-btn" class="btn-primary">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
